@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="zeto-token" content="__ZETO_TOKEN__">
+  <title>ZETO — Game Optimizer</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="alternate icon" type="image/png" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="ambient-orb orb-slate"></div>
+    <div class="ambient-topline"></div>
+  </div>
+
+  <div class="resize-edges" id="resize-edges" aria-hidden="true">
+    <div class="resize-edge edge-n" data-edge="n"></div>
+    <div class="resize-edge edge-s" data-edge="s"></div>
+    <div class="resize-edge edge-e" data-edge="e"></div>
+    <div class="resize-edge edge-w" data-edge="w"></div>
+    <div class="resize-edge edge-ne" data-edge="ne"></div>
+    <div class="resize-edge edge-nw" data-edge="nw"></div>
+    <div class="resize-edge edge-se" data-edge="se"></div>
+    <div class="resize-edge edge-sw" data-edge="sw"></div>
+  </div>
+
+  <div class="app-frame" id="app-frame">
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-drag" id="titlebar-drag">
+        <span class="titlebar-glyph" id="titlebar-glyph" aria-hidden="true">
+          <svg viewBox="12 12 40 40" width="14" height="14" fill="none">
+            <path d="M14.8 16.4 L49.2 16.4 L38.28 30.25 L28.48 30.25 L33.64 23.7 L14.8 23.7 Z" fill="#DC262A"/>
+            <path d="M49.2 47.6 L14.8 47.6 L25.72 33.75 L35.52 33.75 L30.36 40.3 L49.2 40.3 Z" fill="#E6EBF5"/>
+          </svg>
+        </span>
+        <span class="titlebar-name">ZETO — Game Optimizer</span>
+        <span class="titlebar-ver mono" id="titlebar-ver">[ v3.1.0 ]</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="tb-btn" id="tb-min" type="button" aria-label="Свернуть"></button>
+        <button class="tb-btn" id="tb-max" type="button" aria-label="Развернуть"></button>
+        <button class="tb-btn tb-close" id="tb-close" type="button" aria-label="Закрыть"></button>
+      </div>
+    </header>
+
+    <div class="shell" id="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-top">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+                <defs>
+                  <linearGradient id="zMarkBg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F2383C"/>
+                    <stop offset="52%" stop-color="#DC262A"/>
+                    <stop offset="100%" stop-color="#B61519"/>
+                  </linearGradient>
+                  <linearGradient id="zMarkRim" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#zMarkBg)"/>
+                <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#zMarkRim)" stroke-width="1.5"/>
+                <path d="M14.8 16.4 L49.2 16.4 L38.28 30.25 L28.48 30.25 L33.64 23.7 L14.8 23.7 Z" fill="#FFFFFF"/>
+                <path d="M49.2 47.6 L14.8 47.6 L25.72 33.75 L35.52 33.75 L30.36 40.3 L49.2 40.3 Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="brand-word">ZETO</span>
+          </div>
+          <div class="brand-sub">GAME OPTIMIZER SUITE</div>
+        </div>
+
+        <nav class="nav" id="sidebar-nav" aria-label="Основная навигация">
+          <div class="nav-glider" id="nav-glider" aria-hidden="true"></div>
+          <button class="nav-item active" type="button" data-view="library" data-tip="Библиотека">
+            <span class="nav-icon" data-svg="grid"></span>
+            <span class="nav-label">Библиотека</span>
+          </button>
+          <button class="nav-item" type="button" data-view="configs" data-tip="Конфиги .Vconf">
+            <span class="nav-icon" data-svg="sliders"></span>
+            <span class="nav-label">Конфиги .Vconf</span>
+          </button>
+          <button class="nav-item" type="button" data-view="monitor" data-tip="Мониторинг">
+            <span class="nav-icon" data-svg="activity"></span>
+            <span class="nav-label">Мониторинг</span>
+          </button>
+          <button class="nav-item" type="button" data-view="history" data-tip="История">
+            <span class="nav-icon" data-svg="history"></span>
+            <span class="nav-label">История</span>
+          </button>
+          <button class="nav-item" type="button" data-view="settings" data-tip="Настройки">
+            <span class="nav-icon" data-svg="settings"></span>
+            <span class="nav-label">Настройки</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-dock">
+          <div class="session-card hidden" id="session-card">
+            <div class="session-head">
+              <span class="session-dot"></span>
+              <span class="session-title" id="session-title">Сессия</span>
+              <span class="session-clock mono" id="session-clock">00:00</span>
+            </div>
+            <div class="session-cfg" id="session-cfg"></div>
+            <div class="session-actions">
+              <button class="btn btn-subtle btn-xs" id="btn-session-logs" type="button">Лог</button>
+              <button class="btn btn-accent btn-xs" id="btn-session-stop" type="button">Стоп</button>
+            </div>
+          </div>
+
+          <button class="restore-banner hidden" id="restore-banner" type="button">
+            <span class="nav-icon" data-svg="rotate"></span>
+            <span>Восстановить экран</span>
+          </button>
+
+          <button class="live-card" id="live-card" type="button" title="Открыть мониторинг">
+            <div class="live-head">
+              <span class="live-dot" id="live-dot"></span>
+              <span class="live-tag">LIVE</span>
+              <span class="live-state" id="live-state"></span>
+            </div>
+            <div class="live-grid mono">
+              <span class="live-pair"><em>CPU:</em><b id="lv-cpu">—</b></span>
+              <span class="live-sep">•</span>
+              <span class="live-pair"><em>RAM:</em><b id="lv-ram">—</b></span>
+              <span class="live-pair"><em>GPU:</em><b id="lv-gput">—</b></span>
+              <span class="live-sep">•</span>
+              <span class="live-pair"><em>CPU:</em><b id="lv-cput">—</b></span>
+              <span class="live-pair"><em>VRM:</em><b id="lv-vram">—</b></span>
+              <span class="live-sep">•</span>
+              <span class="live-pair"><em>DSK:</em><b id="lv-disk">—</b></span>
+            </div>
+          </button>
+
+          <div class="stats-card" id="stats-card">
+            <div class="stats-line"><span>Игр в библиотеке:</span><strong class="mono" id="st-games">0</strong></div>
+            <div class="stats-line"><span>Конфигов:</span><strong class="mono" id="st-configs">0</strong></div>
+            <div class="stats-db mono" id="st-db">zeto.db</div>
+          </div>
+
+          <button class="folder-btn" id="btn-open-configs-dir" type="button" title="Открыть папку конфигов">
+            <span class="nav-icon" data-svg="folder"></span>
+            <span class="folder-btn-text">Папка конфигов</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="view active" id="view-library">
+          <div class="boot-skeleton" aria-hidden="true">
+            <div class="boot-head">
+              <div class="skel-bar skel-title"></div>
+              <div class="boot-actions">
+                <div class="skel-bar skel-btn"></div>
+                <div class="skel-bar skel-btn skel-btn-accent"></div>
+              </div>
+            </div>
+            <div class="boot-toolbar">
+              <div class="skel-bar skel-search"></div>
+              <div class="skel-bar skel-seg"></div>
+              <div class="skel-bar skel-sort"></div>
+            </div>
+            <div class="boot-chips">
+              <div class="skel-bar skel-chip skel-chip-sm"></div>
+              <div class="skel-bar skel-chip"></div>
+              <div class="skel-bar skel-chip skel-chip-sm"></div>
+              <div class="skel-bar skel-chip skel-chip-sm"></div>
+            </div>
+            <div class="boot-grid">
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+              <div class="skel-card"><div class="skel-cover"></div><div class="skel-body"><div class="skel-bar skel-name"></div><div class="skel-bar skel-pill"></div><div class="skel-bar skel-cta"></div></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="view-configs"></section>
+        <section class="view" id="view-monitor"></section>
+        <section class="view" id="view-history"></section>
+        <section class="view" id="view-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="popover-layer" id="popover-layer"></div>
+  <div class="modal-layer" id="modal-layer"></div>
+  <div class="toast-layer" id="toast-layer" aria-live="polite"></div>
+
+  <script src="/editors.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
